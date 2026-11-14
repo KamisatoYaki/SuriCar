@@ -37,4 +37,11 @@ class AnalysisController extends APIController
             $request->user()->analyses()->create($attributes)
         );
     }
+
+    public function destroy(Analysis $analysis)
+    {
+        $analysis->delete();
+
+        return $this->ok('Analysis successfully deleted');
+    }
 }
