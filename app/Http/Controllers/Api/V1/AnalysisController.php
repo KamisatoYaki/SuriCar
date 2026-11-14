@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Http\Controllers\Controller;
 use App\Models\Analysis;
-use App\Traits\ApiResponses;
+use App\Http\Resources\V1\AnalysisResource;
 
-class AnalysisController extends Controller
+class AnalysisController extends APIController
 {
-    use ApiResponses;
-
     public function index()
     {
-        return Analysis::all();
+        return AnalysisResource::collection(Analysis::paginate());
+    }
+
+    public function show(Analysis $analysis)
+    {
+        return new AnalysisResource($analysis);
     }
 }
