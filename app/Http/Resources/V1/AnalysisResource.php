@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Transforms an Analysis model into the JSON structure our API returns.
+ * Response payload: transforms an Analysis model into the JSON structure our API returns.
  */
 class AnalysisResource extends JsonResource
 {
