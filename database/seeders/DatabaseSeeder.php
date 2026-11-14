@@ -8,6 +8,9 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * Seed the application's database.
+     */
     public function run(): void
     {
         $users = User::factory(10)->create();
@@ -15,5 +18,12 @@ class DatabaseSeeder extends Seeder
         Analysis::factory(100)
             ->recycle($users)
             ->create();
+
+        User::create([
+            'email' => 'manager@manager.com',
+            'password' => bcrypt('password'),
+            'name' => 'The Manager',
+            'is_manager' => true,
+        ]);
     }
 }
