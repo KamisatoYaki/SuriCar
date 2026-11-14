@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Models\Analysis;
 use App\Http\Resources\V1\AnalysisResource;
 use App\Http\Filters\V1\AnalysisFilter;
+use App\Http\Requests\Api\V1\StoreAnalysisRequest;
 
 class AnalysisController extends APIController
 {
@@ -22,5 +23,18 @@ class AnalysisController extends APIController
         }
 
         return new AnalysisResource($analysis);
+    }
+
+    public function store(StoreAnalysisRequest $request)
+    {
+        $attributes = $request->mappedAttributes();
+        unset($attributes['user_id']);
+        if (! isset($attributes['status'])) {
+            $attributes['status'] = 'pending';
+        }
+
+        return new AnalysisResource(
+            $request->user()->analyses()->create($attributes)
+        );
     }
 }

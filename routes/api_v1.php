@@ -18,7 +18,7 @@ Route::middleware('auth:api')->group(function () {
         Route::post('refresh', [AuthController::class, 'refresh']);
     });
 
-    Route::apiResource('analyses', AnalysisController::class)->only(['index', 'show']);
+    Route::apiResource('analyses', AnalysisController::class)->only(['index', 'show', 'store']);
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
     Route::apiResource('users.analyses', UserAnalysesController::class)->only(['index'])->scoped();
 });
