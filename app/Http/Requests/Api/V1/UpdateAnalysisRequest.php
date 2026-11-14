@@ -22,7 +22,7 @@ class UpdateAnalysisRequest extends BaseAnalysisRequest
             'data.attributes.detections' => 'sometimes|nullable|array',
             'data.attributes.confidence' => 'sometimes|nullable|numeric|min:0|max:1',
             'data.attributes.status' => 'sometimes|string|in:pending,processing,completed,failed',
-            // Default: nobody may change the owner via the body
+            // Least privilege: nobody may change the owner via the body by default
             'data.relationships.user.data.id' => 'prohibited',
         ];
 
