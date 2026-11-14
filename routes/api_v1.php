@@ -19,6 +19,7 @@ Route::middleware('auth:api')->group(function () {
     });
 
     Route::apiResource('analyses', AnalysisController::class)->only(['index', 'show', 'store', 'destroy']);
+    Route::put('analyses/{analysis}', [AnalysisController::class, 'replace']);
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
     Route::apiResource('users.analyses', UserAnalysesController::class)->only(['index'])->scoped();
 });

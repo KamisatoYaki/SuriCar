@@ -6,6 +6,7 @@ use App\Models\Analysis;
 use App\Http\Resources\V1\AnalysisResource;
 use App\Http\Filters\V1\AnalysisFilter;
 use App\Http\Requests\Api\V1\StoreAnalysisRequest;
+use App\Http\Requests\Api\V1\ReplaceAnalysisRequest;
 
 class AnalysisController extends APIController
 {
@@ -43,5 +44,12 @@ class AnalysisController extends APIController
         $analysis->delete();
 
         return $this->ok('Analysis successfully deleted');
+    }
+
+    public function replace(ReplaceAnalysisRequest $request, Analysis $analysis)
+    {
+        $analysis->update($request->mappedAttributes());
+
+        return new AnalysisResource($analysis);
     }
 }
