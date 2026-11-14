@@ -4,7 +4,7 @@ namespace App\Http\Requests\Api\V1;
 
 /**
  * Validates the body of POST /analyses and POST /users/{user}/analyses.
- * Never accepts user_id from the request body.
+ * Granular permissions: never accepts user_id from the request body.
  */
 class StoreAnalysisRequest extends BaseAnalysisRequest
 {
